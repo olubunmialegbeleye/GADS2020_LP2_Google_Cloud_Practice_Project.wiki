@@ -15,10 +15,14 @@ gcloud compute firewall-rules create default-allow-https --direction=INGRESS --p
 
 ## Task 3: Create a virtual machine using the gcloud command line
 This command lists all the zone in the us-central1 region
-```gcloud compute zones list | grep us-central1```
+```
+gcloud compute zones list | grep us-central1
+```
 
 This command sets your default zone to us-central1-b
-```gcloud config set compute/zone us-central1-b```
+```
+gcloud config set compute/zone us-central1-b
+```
 
 This command creates a VM instance called my-vm-2 in the default zone
 ```
@@ -46,35 +50,51 @@ exit
 ```
 
 Use the ssh command to open a command prompt on my-vm-1:
-```ssh my-vm-1```
+```
+ssh my-vm-1
+```
 
 From the shell, install the Nginx web server on my-vm-1
-```sudo apt-get install nginx-light -y```
+```
+sudo apt-get install nginx-light -y```
 
 Use the nano text editor to add a custom message to the homepage of the web server:
-```sudo nano /var/www/html/index.nginx-debian.html```
+```sudo nano /var/www/html/index.nginx-debian.html
+```
 
 Use the arrow keys to move the cursor to the line just below the `h1` header. Add text like this after the `<p>` tag.
-```Hi from Olubunmi```
+```
+Hi from Olubunmi
+```
  
 Press Ctrl+O and then press Enter to save your edited file, and then press Ctrl+X to exit the nano text editor.
 
 Confirm that the web server is serving your new page using the curl command.
-```curl http://localhost/```
+```
+curl http://localhost/
+```
 
 The response will be the HTML source of the web server's home page, including your line of custom text.
 To exit the command prompt on my-vm-1, execute this command:
-```exit```
+```
+exit
+```
 
 You will return to the command prompt on my-vm-2
-```gcloud compute ssh my-vm-2```
+```
+gcloud compute ssh my-vm-2
+```
  
 To confirm that my-vm-2 can reach the web server on my-vm-1, at the command prompt on my-vm-2, execute this command:
-```curl http://my-vm-1/```
+```
+curl http://my-vm-1/
+```
 
 The response will again be the HTML source of the web server's home page, including your line of custom text.
 The exit command closes the ssh
-```exit```
+```
+exit
+```
  
 To get the external IP address of my-vm-1 using either of the following commands:
 ```
@@ -83,6 +103,8 @@ gcloud compute instances describe my-vm-1 | grep networkIP
 ```
 
 You can also use a slight modification of the previous command to get its internal IP address.
-```gcloud compute instances describe my-vm-1 | grep natIP```
+```
+gcloud compute instances describe my-vm-1 | grep natIP
+```
 
 Copy the External IP address for my-vm-1 and paste it into the address bar of a new browser tab. Hit enter. You will see your web server's home page, including your custom text.
