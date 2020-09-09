@@ -1,0 +1,1 @@
+Welcome to the GADS2020_LP2_Google_Cloud_Practice_Project wiki!
