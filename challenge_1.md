@@ -1,6 +1,6 @@
 # GADS2020 Learning Phase 2 Google Cloud Practice Project Solutions.
 
-## Task 1
+## Challenge 1
 
 
 Completion of 10-15 selected hands-on labs on Qwiklabs and submitting proof of such per screenshot based on the email received.
